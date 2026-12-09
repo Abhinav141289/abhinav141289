@@ -1,0 +1,17 @@
+{
+	"name": "AzureSqlTable23",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "AzureSqlDatabase1",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": [],
+		"typeProperties": {
+			"schema": "Person",
+			"table": "AuditPersonF2T"
+		}
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}

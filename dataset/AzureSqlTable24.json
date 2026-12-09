@@ -1,0 +1,69 @@
+{
+	"name": "AzureSqlTable24",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "AzureSqlDatabase1",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": [
+			{
+				"name": "Source_system",
+				"type": "varchar"
+			},
+			{
+				"name": "Source_object_name",
+				"type": "varchar"
+			},
+			{
+				"name": "Isactive",
+				"type": "bit"
+			},
+			{
+				"name": "Load_type",
+				"type": "varchar"
+			},
+			{
+				"name": "Last_extracted_date",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "Raw_path",
+				"type": "varchar"
+			},
+			{
+				"name": "Delta_table",
+				"type": "varchar"
+			},
+			{
+				"name": "Is_delta_active",
+				"type": "bit"
+			},
+			{
+				"name": "Last_data_load",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "Stage_table_name",
+				"type": "varchar"
+			},
+			{
+				"name": "Is_stage_active",
+				"type": "bit"
+			},
+			{
+				"name": "Last_stage_load",
+				"type": "datetime2",
+				"scale": 7
+			}
+		],
+		"typeProperties": {
+			"schema": "Audit",
+			"table": "ETL_Control_Table"
+		}
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}

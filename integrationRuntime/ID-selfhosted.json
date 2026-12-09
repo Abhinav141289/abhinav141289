@@ -1,0 +1,6 @@
+{
+	"name": "ID-selfhosted",
+	"properties": {
+		"type": "SelfHosted"
+	}
+}

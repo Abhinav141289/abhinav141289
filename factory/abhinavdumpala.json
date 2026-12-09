@@ -1,0 +1,16 @@
+{
+	"name": "abhinavdumpala",
+	"properties": {
+		"trustModeClaimForMi": {
+			"value": "Disabled",
+			"editable": true,
+			"isExplicitlySet": false
+		}
+	},
+	"location": "centralindia",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "78a904cd-e5a7-4501-bcc0-a7d3d8813bfb",
+		"tenantId": "61db7dcc-31dc-46c8-8817-503208bab35f"
+	}
+}

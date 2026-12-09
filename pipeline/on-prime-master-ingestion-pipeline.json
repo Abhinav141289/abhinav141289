@@ -1,0 +1,139 @@
+{
+	"name": "on-prime-master-ingestion-pipeline",
+	"properties": {
+		"activities": [
+			{
+				"name": "Lookup1",
+				"type": "Lookup",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "AzureSqlSource",
+						"sqlReaderQuery": {
+							"value": "@concat(\n'SELECT Source_system,\nSource_object_name,\nIsactive,\nLoad_type,\nLast_extracted_date,\nRaw_path,\nDelta_table,\nIs_delta_active,\nLast_data_load,\nStage_table_name,\nIs_stage_active,\nLast_stage_load\nFROM [Audit].[ETL_Control_Table]\nWHERE Source_system = ''OnPrem_SQL''\nAND Isactive = ''True''\nAND ',\npipeline().parameters.where_condition\n)",
+							"type": "Expression"
+						},
+						"queryTimeout": "02:00:00",
+						"partitionOption": "None"
+					},
+					"dataset": {
+						"referenceName": "AzureSqlTable24",
+						"type": "DatasetReference"
+					},
+					"firstRowOnly": false
+				}
+			},
+			{
+				"name": "ForEach1",
+				"type": "ForEach",
+				"dependsOn": [
+					{
+						"activity": "Lookup1",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"userProperties": [],
+				"typeProperties": {
+					"items": {
+						"value": "@activity('Lookup1').output.value",
+						"type": "Expression"
+					},
+					"isSequential": true,
+					"activities": [
+						{
+							"name": "If Condition1",
+							"type": "IfCondition",
+							"dependsOn": [],
+							"userProperties": [],
+							"typeProperties": {
+								"expression": {
+									"value": "@equals(toLower(item().Load_type), 'full' )",
+									"type": "Expression"
+								},
+								"ifFalseActivities": [
+									{
+										"name": "copy-inc",
+										"type": "ExecutePipeline",
+										"dependsOn": [],
+										"policy": {
+											"secureInput": false
+										},
+										"userProperties": [],
+										"typeProperties": {
+											"pipeline": {
+												"referenceName": "copy-inc-load-pl",
+												"type": "PipelineReference"
+											},
+											"waitOnCompletion": true,
+											"parameters": {
+												"Source_object_name": {
+													"value": "@item().Source_object_name",
+													"type": "Expression"
+												},
+												"Source_system": {
+													"value": "@item().Source_system",
+													"type": "Expression"
+												},
+												"raw_path": {
+													"value": "@item().Raw_path",
+													"type": "Expression"
+												}
+											}
+										}
+									}
+								],
+								"ifTrueActivities": [
+									{
+										"name": "copy-full-load",
+										"type": "ExecutePipeline",
+										"dependsOn": [],
+										"policy": {
+											"secureInput": false
+										},
+										"userProperties": [],
+										"typeProperties": {
+											"pipeline": {
+												"referenceName": "copy-full-load-pl",
+												"type": "PipelineReference"
+											},
+											"waitOnCompletion": true,
+											"parameters": {
+												"Source_object_name": {
+													"value": "@item().Source_object_name",
+													"type": "Expression"
+												},
+												"Raw_path": {
+													"value": "@item().Raw_path",
+													"type": "Expression"
+												}
+											}
+										}
+									}
+								]
+							}
+						}
+					]
+				}
+			}
+		],
+		"parameters": {
+			"where_condition": {
+				"type": "string",
+				"defaultValue": "1=1"
+			}
+		},
+		"annotations": [],
+		"lastPublishTime": "2026-12-03T12:56:58Z"
+	},
+	"type": "Microsoft.DataFactory/factories/pipelines"
+}
