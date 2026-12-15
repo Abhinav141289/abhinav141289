@@ -1,0 +1,16 @@
+{
+	"name": "DonLee",
+	"properties": {
+		"trustModeClaimForMi": {
+			"value": "Disabled",
+			"editable": true,
+			"isExplicitlySet": false
+		}
+	},
+	"location": "centralindia",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "121af65c-2e26-442a-af17-7e94fc16ee11",
+		"tenantId": "af782b8c-aeb6-4fc7-b5a2-dc6d708ccc05"
+	}
+}
