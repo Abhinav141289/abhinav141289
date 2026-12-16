@@ -53,7 +53,14 @@
 						{
 							"name": "Load Data",
 							"type": "Copy",
-							"dependsOn": [],
+							"dependsOn": [
+								{
+									"activity": "Validation",
+									"dependencyConditions": [
+										"Succeeded"
+									]
+								}
+							],
 							"policy": {
 								"timeout": "0.12:00:00",
 								"retry": 0,
@@ -116,6 +123,7 @@
 						},
 						{
 							"name": "Audit Logs",
+							"description": "",
 							"type": "Copy",
 							"dependsOn": [
 								{
@@ -136,7 +144,10 @@
 							"typeProperties": {
 								"source": {
 									"type": "AzureSqlSource",
-									"sqlReaderQuery": "SELECT '@{pipeline().DataFactory}' as DataFactory_Name,\n'@{pipeline().Pipeline}' as Pipeline_Name,\n'@{pipeline().RunId}' as RunId,\n'@{item().src_name}' as Source,\n'@{item().dst_name}' as Destination,\n'@{pipeline().TriggerType}' as TriggerType,\n'@{pipeline().TriggerId}' as TriggerId,\n'@{pipeline().TriggerName}' as TriggerName,\n'@{pipeline().TriggerTime}' as TriggerTime,\n'@{activity('Load_Data').output.rowsCopied}' as rowsCopied,\n'@{activity('Load_Data').output.rowsRead}' as RowsRead,\n'@{activity('Load_Data').output.usedParallelCopies}' as No_ParallelCopies,\n'@{activity('Load_Data').output.copyDuration}' as copyDuration_in_secs,\n'@{activity('Load_Data').output.effectiveIntegrationRuntime}' as effectiveIntegrationRuntime,\n'@{activity('Load_Data').output.executionDetails[0].source.type}' as Source_Type,\n'@{activity('Load_Data').output.executionDetails[0].sink.type}' as Sink_Type,\n'@{activity('Load_Data').output.executionDetails[0].status}' as Execution_Status,\n'@{activity('Load_Data').output.executionDetails[0].start}' as CopyActivity_Start_Time,\n'@{utcnow()}' as CopyActivity_End_Time,\n'@{activity('Load_Data').output.executionDetails[0].detailedDurations.queuingDuration}' as CopyActivity_queuingDuration_in_secs,\n'@{activity('Load_Data').output.executionDetails[0].detailedDurations.timeToFirstByte}' as CopyActivity_timeToFirstByte_in_secs,\n'@{activity('Load_Data').output.executionDetails[0].detailedDurations.transferDuration}' as CopyActivity_transferDuration_in_secs",
+									"sqlReaderQuery": {
+										"value": "SELECT '@{pipeline().DataFactory}' as DataFactory_Name,\n'@{pipeline().Pipeline}' as Pipeline_Name,\n'@{pipeline().RunId}' as RunId,\n'@{pipeline().TriggerType}' as TriggerType,\n'@{pipeline().TriggerId}' as TriggerId,\n'@{pipeline().TriggerName}' as TriggerName,\n'@{pipeline().TriggerTime}' as TriggerTime,\n'@{activity('Load Data').output.rowsCopied}' as rowsCopied,\n'@{activity('Load Data').output.rowsRead}' as RowsRead,\n'@{activity('Load Data').output.usedParallelCopies}' as No_ParallelCopies,\n'@{activity('Load Data').output.copyDuration}' as copyDuration_in_secs,\n'@{activity('Load Data').output.effectiveIntegrationRuntime}' as effectiveIntegrationRuntime,\n'@{activity('Load Data').output.executionDetails[0].source.type}' as Source_Type,\n'@{activity('Load Data').output.executionDetails[0].sink.type}' as Sink_Type,\n'@{activity('Load Data').output.executionDetails[0].status}' as Execution_Status,\n'@{activity('Load Data').output.executionDetails[0].start}' as CopyActivity_Start_Time,\n'@{utcnow()}' as CopyActivity_End_Time,\n'@{activity('Load Data').output.executionDetails[0].detailedDurations.queuingDuration}' as CopyActivity_queuingDuration_in_secs,\n'@{activity('Load Data').output.executionDetails[0].detailedDurations.transferDuration}' as CopyActivity_transferDuration_in_secs",
+										"type": "Expression"
+									},
 									"queryTimeout": "02:00:00",
 									"partitionOption": "None"
 								},
@@ -167,6 +178,20 @@
 									"type": "DatasetReference"
 								}
 							]
+						},
+						{
+							"name": "Validation",
+							"type": "Validation",
+							"dependsOn": [],
+							"userProperties": [],
+							"typeProperties": {
+								"dataset": {
+									"referenceName": "DelimitedText36",
+									"type": "DatasetReference"
+								},
+								"timeout": "0.12:00:00",
+								"sleep": 10
+							}
 						}
 					]
 				}
